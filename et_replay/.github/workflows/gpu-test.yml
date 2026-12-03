@@ -20,7 +20,10 @@ defaults:
 jobs:
   gpu_test:
     if: github.repository_owner == 'meta-pytorch'
-    runs-on: linux.g5.12xlarge.nvidia.gpu
+    runs-on: mt-l-x86aavx2-45-167-a10g-4
+    container:
+      image: pytorch/almalinux-builder:cuda12.8
+      options: --gpus all
     strategy:
       matrix:
         python-version: ['3.11', '3.12']
