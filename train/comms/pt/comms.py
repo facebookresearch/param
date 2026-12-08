@@ -1494,7 +1494,7 @@ class commsCollBench(paramCommsBench):
             except ImportError:
                 logger.error(
                     "pytorch-torchcomms nw-stack is not available in this build "
-                    "(HCCL builds omit the torchcomms backend)"
+                    "(HCCL and AMD builds omit the torchcomms backend)"
                 )
                 comms_utils.gracefulExit()
             from param_bench.train.comms.pt.pytorch_backend_utils import (

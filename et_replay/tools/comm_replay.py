@@ -1716,7 +1716,7 @@ class commsTraceReplayBench(paramCommsBench):
             except ImportError:
                 logger.error(
                     "pytorch-torchcomms nw-stack is not available in this build "
-                    "(HCCL builds omit the torchcomms backend)"
+                    "(HCCL and AMD builds omit the torchcomms backend)"
                 )
                 comms_utils.gracefulExit()
             try:
