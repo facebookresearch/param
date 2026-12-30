@@ -133,7 +133,8 @@ def parsesize(ipValue: str) -> int:
 
     else:
         logger.error(f"Could not parse input size {ipValue}")
-        gracefulExit()
+        # gracefulExit() would exit with status 0; report the failure.
+        sys.exit(1)
 
     size = int(value) * units
     return int(size)
