@@ -36,6 +36,14 @@ class TestParseSize(unittest.TestCase):
         size = comms_utils.parsesize(sizeStr)
         self.assertEqual(1024, size)
 
+    def test_invalid_size_exits_with_error(self):
+        with self.assertLogs(level="ERROR") as logs:
+            with self.assertRaises(SystemExit) as cm:
+                comms_utils.parsesize("not-a-size")
+        self.assertEqual(1, cm.exception.code)
+        self.assertEqual(1, len(logs.records))
+        self.assertIn("Could not parse input size not-a-size", logs.output[0])
+
 
 class TestParseRankList(unittest.TestCase):
     """
